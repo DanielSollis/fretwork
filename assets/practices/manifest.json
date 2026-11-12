@@ -1,0 +1,2737 @@
+[
+  {
+    "key": "pdf_workout_alternate_picking_level_01",
+    "library": "1 Min Workout",
+    "technique": "Alternate picking",
+    "title": "Level 1",
+    "level": 1,
+    "bpm": 60,
+    "images": [
+      "notation/workout_alternate_picking_level_01_01.png",
+      "notation/workout_alternate_picking_level_01_02.png",
+      "notation/workout_alternate_picking_level_01_03.png"
+    ],
+    "source": "sources/workout_alternate_picking.pdf",
+    "source_name": "1 Min Workout - Alternate Picking (Tab).pdf",
+    "source_sha256": "33cb9bbb0e01ee60f2eb3ce7b085dfcd17167a2c7e4284cffbccb863a148b981",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          27,
+          115.06840911012125,
+          574,
+          225.56
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          225.56,
+          574,
+          321.9174233101212
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          321.9174233101212,
+          376.4,
+          434.01
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_alternate_picking_level_02",
+    "library": "1 Min Workout",
+    "technique": "Alternate picking",
+    "title": "Level 2",
+    "level": 2,
+    "bpm": 60,
+    "images": [
+      "notation/workout_alternate_picking_level_02_01.png",
+      "notation/workout_alternate_picking_level_02_02.png",
+      "notation/workout_alternate_picking_level_02_03.png",
+      "notation/workout_alternate_picking_level_02_04.png"
+    ],
+    "source": "sources/workout_alternate_picking.pdf",
+    "source_name": "1 Min Workout - Alternate Picking (Tab).pdf",
+    "source_sha256": "33cb9bbb0e01ee60f2eb3ce7b085dfcd17167a2c7e4284cffbccb863a148b981",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          376.4,
+          321.9174233101212,
+          574,
+          434.01
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          434.01,
+          574,
+          537.69
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          537.69,
+          574,
+          653.3272649101212
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          653.3272649101212,
+          295.48,
+          777.47
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_alternate_picking_level_03",
+    "library": "1 Min Workout",
+    "technique": "Alternate picking",
+    "title": "Level 3",
+    "level": 3,
+    "bpm": 60,
+    "images": [
+      "notation/workout_alternate_picking_level_03_01.png",
+      "notation/workout_alternate_picking_level_03_02.png",
+      "notation/workout_alternate_picking_level_03_03.png",
+      "notation/workout_alternate_picking_level_03_04.png",
+      "notation/workout_alternate_picking_level_03_05.png"
+    ],
+    "source": "sources/workout_alternate_picking.pdf",
+    "source_name": "1 Min Workout - Alternate Picking (Tab).pdf",
+    "source_sha256": "33cb9bbb0e01ee60f2eb3ce7b085dfcd17167a2c7e4284cffbccb863a148b981",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          295.48,
+          653.3272649101212,
+          574,
+          777.47
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          22,
+          574,
+          136.84
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          136.84,
+          574,
+          235.375
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          235.375,
+          574,
+          334.07831811012113
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          334.07831811012113,
+          257.5,
+          461.4
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_alternate_picking_level_04",
+    "library": "1 Min Workout",
+    "technique": "Alternate picking",
+    "title": "Level 4",
+    "level": 4,
+    "bpm": 60,
+    "images": [
+      "notation/workout_alternate_picking_level_04_01.png",
+      "notation/workout_alternate_picking_level_04_02.png",
+      "notation/workout_alternate_picking_level_04_03.png",
+      "notation/workout_alternate_picking_level_04_04.png",
+      "notation/workout_alternate_picking_level_04_05.png"
+    ],
+    "source": "sources/workout_alternate_picking.pdf",
+    "source_name": "1 Min Workout - Alternate Picking (Tab).pdf",
+    "source_sha256": "33cb9bbb0e01ee60f2eb3ce7b085dfcd17167a2c7e4284cffbccb863a148b981",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          257.5,
+          334.07831811012113,
+          574,
+          461.4
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          461.4,
+          574,
+          567.21
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          567.21,
+          574,
+          676.4
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          676.4,
+          574,
+          793.63
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          22,
+          298.7,
+          174.51999999999998
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_alternate_picking_level_05",
+    "library": "1 Min Workout",
+    "technique": "Alternate picking",
+    "title": "Level 5",
+    "level": 5,
+    "bpm": 60,
+    "images": [
+      "notation/workout_alternate_picking_level_05_01.png",
+      "notation/workout_alternate_picking_level_05_02.png",
+      "notation/workout_alternate_picking_level_05_03.png",
+      "notation/workout_alternate_picking_level_05_04.png",
+      "notation/workout_alternate_picking_level_05_05.png"
+    ],
+    "source": "sources/workout_alternate_picking.pdf",
+    "source_name": "1 Min Workout - Alternate Picking (Tab).pdf",
+    "source_sha256": "33cb9bbb0e01ee60f2eb3ce7b085dfcd17167a2c7e4284cffbccb863a148b981",
+    "clips": [
+      {
+        "page": 3,
+        "box": [
+          298.7,
+          22,
+          574,
+          174.51999999999998
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          174.51999999999998,
+          574,
+          285.02
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          285.02,
+          574,
+          395.525
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          395.525,
+          574,
+          515.3267284968119
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          515.3267284968119,
+          574,
+          651.9
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_sweep_picking_level_01",
+    "library": "1 Min Workout",
+    "technique": "Sweep picking",
+    "title": "Level 1",
+    "level": 1,
+    "bpm": 60,
+    "images": [
+      "notation/workout_sweep_picking_level_01_01.png",
+      "notation/workout_sweep_picking_level_01_02.png",
+      "notation/workout_sweep_picking_level_01_03.png"
+    ],
+    "source": "sources/workout_sweep_picking.pdf",
+    "source_name": "1 Min Workout - Sweep Picking (Tab).pdf",
+    "source_sha256": "c20839ccfa01030327b5ac783a372d431a1df4bf9265383223b81dc5b619b1ac",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          27,
+          115.06840911012125,
+          574,
+          231.15
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          231.15,
+          574,
+          330.4333361101211
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          330.4333361101211,
+          392.21,
+          447.265
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_sweep_picking_level_02",
+    "library": "1 Min Workout",
+    "technique": "Sweep picking",
+    "title": "Level 2",
+    "level": 2,
+    "bpm": 60,
+    "images": [
+      "notation/workout_sweep_picking_level_02_01.png",
+      "notation/workout_sweep_picking_level_02_02.png",
+      "notation/workout_sweep_picking_level_02_03.png",
+      "notation/workout_sweep_picking_level_02_04.png"
+    ],
+    "source": "sources/workout_sweep_picking.pdf",
+    "source_name": "1 Min Workout - Sweep Picking (Tab).pdf",
+    "source_sha256": "c20839ccfa01030327b5ac783a372d431a1df4bf9265383223b81dc5b619b1ac",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          392.21,
+          330.4333361101211,
+          574,
+          447.265
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          447.265,
+          574,
+          549.2049999999999
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          549.2049999999999,
+          574,
+          649.2355469101211
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          649.2355469101211,
+          177.42,
+          777.53
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_sweep_picking_level_03",
+    "library": "1 Min Workout",
+    "technique": "Sweep picking",
+    "title": "Level 3",
+    "level": 3,
+    "bpm": 60,
+    "images": [
+      "notation/workout_sweep_picking_level_03_01.png",
+      "notation/workout_sweep_picking_level_03_02.png",
+      "notation/workout_sweep_picking_level_03_03.png"
+    ],
+    "source": "sources/workout_sweep_picking.pdf",
+    "source_name": "1 Min Workout - Sweep Picking (Tab).pdf",
+    "source_sha256": "c20839ccfa01030327b5ac783a372d431a1df4bf9265383223b81dc5b619b1ac",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          177.42,
+          649.2355469101211,
+          574,
+          777.53
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          22,
+          574,
+          147.465
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          147.465,
+          574,
+          265.1781995101211
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_sweep_picking_level_04",
+    "library": "1 Min Workout",
+    "technique": "Sweep picking",
+    "title": "Level 4",
+    "level": 4,
+    "bpm": 60,
+    "images": [
+      "notation/workout_sweep_picking_level_04_01.png",
+      "notation/workout_sweep_picking_level_04_02.png",
+      "notation/workout_sweep_picking_level_04_03.png",
+      "notation/workout_sweep_picking_level_04_04.png"
+    ],
+    "source": "sources/workout_sweep_picking.pdf",
+    "source_name": "1 Min Workout - Sweep Picking (Tab).pdf",
+    "source_sha256": "c20839ccfa01030327b5ac783a372d431a1df4bf9265383223b81dc5b619b1ac",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          27,
+          265.1781995101211,
+          574,
+          383.505
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          383.505,
+          574,
+          485.44500000000005
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          485.44500000000005,
+          574,
+          587.385
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          587.385,
+          574,
+          687.4176929101211
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_sweep_picking_level_05",
+    "library": "1 Min Workout",
+    "technique": "Sweep picking",
+    "title": "Level 5",
+    "level": 5,
+    "bpm": 60,
+    "images": [
+      "notation/workout_sweep_picking_level_05_01.png",
+      "notation/workout_sweep_picking_level_05_02.png",
+      "notation/workout_sweep_picking_level_05_03.png",
+      "notation/workout_sweep_picking_level_05_04.png",
+      "notation/workout_sweep_picking_level_05_05.png"
+    ],
+    "source": "sources/workout_sweep_picking.pdf",
+    "source_name": "1 Min Workout - Sweep Picking (Tab).pdf",
+    "source_sha256": "c20839ccfa01030327b5ac783a372d431a1df4bf9265383223b81dc5b619b1ac",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          27,
+          687.4176929101211,
+          574,
+          804.82
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          22,
+          574,
+          147.17
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          147.17,
+          574,
+          253.96
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          253.96,
+          574,
+          361.05
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          361.05,
+          574,
+          478.86
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_tapping_level_01",
+    "library": "1 Min Workout",
+    "technique": "Tapping",
+    "title": "Level 1",
+    "level": 1,
+    "bpm": 60,
+    "images": [
+      "notation/workout_tapping_level_01_01.png",
+      "notation/workout_tapping_level_01_02.png",
+      "notation/workout_tapping_level_01_03.png"
+    ],
+    "source": "sources/workout_tapping.pdf",
+    "source_name": "1 Min Workout - Tapping (Tab).pdf",
+    "source_sha256": "f98be036c887168a1795a482eee0ce3db2febaa575dfbf16b7934cbd899308ce",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          27,
+          115.06840911012125,
+          574,
+          234.62
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          234.62,
+          574,
+          348.52730751012115
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          348.52730751012115,
+          390.96,
+          471.46500000000003
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_tapping_level_02",
+    "library": "1 Min Workout",
+    "technique": "Tapping",
+    "title": "Level 2",
+    "level": 2,
+    "bpm": 60,
+    "images": [
+      "notation/workout_tapping_level_02_01.png",
+      "notation/workout_tapping_level_02_02.png",
+      "notation/workout_tapping_level_02_03.png",
+      "notation/workout_tapping_level_02_04.png"
+    ],
+    "source": "sources/workout_tapping.pdf",
+    "source_name": "1 Min Workout - Tapping (Tab).pdf",
+    "source_sha256": "f98be036c887168a1795a482eee0ce3db2febaa575dfbf16b7934cbd899308ce",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          390.96,
+          348.52730751012115,
+          574,
+          471.46500000000003
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          471.46500000000003,
+          574,
+          584.34
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          584.34,
+          574,
+          701.72
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          22,
+          281.21,
+          153.89999999999998
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_tapping_level_03",
+    "library": "1 Min Workout",
+    "technique": "Tapping",
+    "title": "Level 3",
+    "level": 3,
+    "bpm": 60,
+    "images": [
+      "notation/workout_tapping_level_03_01.png",
+      "notation/workout_tapping_level_03_02.png",
+      "notation/workout_tapping_level_03_03.png",
+      "notation/workout_tapping_level_03_04.png"
+    ],
+    "source": "sources/workout_tapping.pdf",
+    "source_name": "1 Min Workout - Tapping (Tab).pdf",
+    "source_sha256": "f98be036c887168a1795a482eee0ce3db2febaa575dfbf16b7934cbd899308ce",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          281.21,
+          22,
+          574,
+          153.89999999999998
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          153.89999999999998,
+          574,
+          263.39
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          263.39,
+          574,
+          372.88
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          372.88,
+          574,
+          489.61
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_tapping_level_04",
+    "library": "1 Min Workout",
+    "technique": "Tapping",
+    "title": "Level 4",
+    "level": 4,
+    "bpm": 60,
+    "images": [
+      "notation/workout_tapping_level_04_01.png",
+      "notation/workout_tapping_level_04_02.png",
+      "notation/workout_tapping_level_04_03.png",
+      "notation/workout_tapping_level_04_04.png"
+    ],
+    "source": "sources/workout_tapping.pdf",
+    "source_name": "1 Min Workout - Tapping (Tab).pdf",
+    "source_sha256": "f98be036c887168a1795a482eee0ce3db2febaa575dfbf16b7934cbd899308ce",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          27,
+          490.1663339101212,
+          574,
+          595.72
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          595.72,
+          574,
+          694.59
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          694.59,
+          574,
+          807
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          22,
+          574,
+          128.805
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_workout_tapping_level_05",
+    "library": "1 Min Workout",
+    "technique": "Tapping",
+    "title": "Level 5",
+    "level": 5,
+    "bpm": 60,
+    "images": [
+      "notation/workout_tapping_level_05_01.png",
+      "notation/workout_tapping_level_05_02.png",
+      "notation/workout_tapping_level_05_03.png",
+      "notation/workout_tapping_level_05_04.png",
+      "notation/workout_tapping_level_05_05.png"
+    ],
+    "source": "sources/workout_tapping.pdf",
+    "source_name": "1 Min Workout - Tapping (Tab).pdf",
+    "source_sha256": "f98be036c887168a1795a482eee0ce3db2febaa575dfbf16b7934cbd899308ce",
+    "clips": [
+      {
+        "page": 3,
+        "box": [
+          27,
+          129.3585455101212,
+          574,
+          242.14999999999998
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          242.14999999999998,
+          574,
+          348.26
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          348.26,
+          574,
+          457.29999999999995
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          457.29999999999995,
+          574,
+          559.5250000000001
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          559.5250000000001,
+          574,
+          666.71
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_01",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 1 (8th Notes On 1 String)",
+    "level": 1,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_01_01.png",
+      "notation/ten_levels_alternate_picking_level_01_02.png",
+      "notation/ten_levels_alternate_picking_level_01_03.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          27,
+          114.37501218,
+          574,
+          225.17000000000002
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          225.17000000000002,
+          574,
+          313.9449361799999
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          313.9449361799999,
+          392.17,
+          416.905
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_02",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 2 (Introducing Another String)",
+    "level": 2,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_02_01.png",
+      "notation/ten_levels_alternate_picking_level_02_02.png",
+      "notation/ten_levels_alternate_picking_level_02_03.png",
+      "notation/ten_levels_alternate_picking_level_02_04.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          392.17,
+          313.9449361799999,
+          574,
+          416.905
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          416.905,
+          574,
+          508.33000000000004
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          508.33000000000004,
+          574,
+          600.5126541799999
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          600.5126541799999,
+          217.42,
+          703.475
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_03",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 3 (Harder String Crosses)",
+    "level": 3,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_03_01.png",
+      "notation/ten_levels_alternate_picking_level_03_02.png",
+      "notation/ten_levels_alternate_picking_level_03_03.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          217.42,
+          600.5126541799999,
+          574,
+          703.475
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          703.475,
+          574,
+          807
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          22,
+          574,
+          119.7387921799999
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_04",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 4 (Introducing 16th Notes)",
+    "level": 4,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_04_01.png",
+      "notation/ten_levels_alternate_picking_level_04_02.png",
+      "notation/ten_levels_alternate_picking_level_04_03.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          27,
+          119.7387921799999,
+          574,
+          222.7
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          222.7,
+          574,
+          314.8844631799999
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          314.8844631799999,
+          374.88,
+          431.11
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_05",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 5 (16th Note Riffing)",
+    "level": 5,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_05_01.png",
+      "notation/ten_levels_alternate_picking_level_05_02.png",
+      "notation/ten_levels_alternate_picking_level_05_03.png",
+      "notation/ten_levels_alternate_picking_level_05_04.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          374.88,
+          314.8844631799999,
+          574,
+          431.11
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          431.11,
+          574,
+          531.375
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          531.375,
+          574,
+          627.97690518
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          627.97690518,
+          265.34,
+          755.01
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_06",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 6 (Introducing 16th Triplets)",
+    "level": 6,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_06_01.png",
+      "notation/ten_levels_alternate_picking_level_06_02.png",
+      "notation/ten_levels_alternate_picking_level_06_03.png",
+      "notation/ten_levels_alternate_picking_level_06_04.png",
+      "notation/ten_levels_alternate_picking_level_06_05.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          265.34,
+          627.97690518,
+          574,
+          755.01
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          22,
+          574,
+          123.93
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          123.93,
+          574,
+          221.85
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          221.85,
+          574,
+          325.49001118
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          325.49001118,
+          320.93,
+          430.0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_07",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 7 (Mixing 16th Notes And Triplets)",
+    "level": 7,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_07_01.png",
+      "notation/ten_levels_alternate_picking_level_07_02.png",
+      "notation/ten_levels_alternate_picking_level_07_03.png",
+      "notation/ten_levels_alternate_picking_level_07_04.png",
+      "notation/ten_levels_alternate_picking_level_07_05.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 3,
+        "box": [
+          320.93,
+          325.49001118,
+          574,
+          430.0
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          430.0,
+          574,
+          527.92
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          527.92,
+          574,
+          620.885
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          620.885,
+          574,
+          710.4449999999999
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          710.4449999999999,
+          574,
+          807
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_08",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 8 (Constant 16th Triplets)",
+    "level": 8,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_08_01.png",
+      "notation/ten_levels_alternate_picking_level_08_02.png",
+      "notation/ten_levels_alternate_picking_level_08_03.png",
+      "notation/ten_levels_alternate_picking_level_08_04.png",
+      "notation/ten_levels_alternate_picking_level_08_05.png",
+      "notation/ten_levels_alternate_picking_level_08_06.png",
+      "notation/ten_levels_alternate_picking_level_08_07.png",
+      "notation/ten_levels_alternate_picking_level_08_08.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 4,
+        "box": [
+          27,
+          35.13406857999996,
+          574,
+          139.64
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          139.64,
+          574,
+          237.56
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          237.56,
+          574,
+          331.49
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          331.49,
+          574,
+          425.41999999999996
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          425.41999999999996,
+          574,
+          523.3399999999999
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          523.3399999999999,
+          574,
+          621.265
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          621.265,
+          574,
+          732.87
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          22,
+          574,
+          121.66269118000002
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_09",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 9 (Cross-Picking)",
+    "level": 9,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_09_01.png",
+      "notation/ten_levels_alternate_picking_level_09_02.png",
+      "notation/ten_levels_alternate_picking_level_09_03.png",
+      "notation/ten_levels_alternate_picking_level_09_04.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 5,
+        "box": [
+          27,
+          121.66269118000002,
+          574,
+          221.215
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          221.215,
+          574,
+          305.82
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          305.82,
+          574,
+          393.83500000000004
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          393.83500000000004,
+          574,
+          487.08080218000003
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_alternate_picking_level_10",
+    "library": "10 Levels",
+    "technique": "Alternate picking",
+    "title": "Level 10 (32nd Notes)",
+    "level": 10,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_alternate_picking_level_10_01.png",
+      "notation/ten_levels_alternate_picking_level_10_02.png",
+      "notation/ten_levels_alternate_picking_level_10_03.png",
+      "notation/ten_levels_alternate_picking_level_10_04.png",
+      "notation/ten_levels_alternate_picking_level_10_05.png",
+      "notation/ten_levels_alternate_picking_level_10_06.png",
+      "notation/ten_levels_alternate_picking_level_10_07.png",
+      "notation/ten_levels_alternate_picking_level_10_08.png"
+    ],
+    "source": "sources/ten_levels_alternate_picking.pdf",
+    "source_name": "10 Levels Of Alternate Picking (Tab).pdf",
+    "source_sha256": "81c628d8954615cb859d6172a9737f8cb194e02b4cab0d761bcd6e237bd7986b",
+    "clips": [
+      {
+        "page": 5,
+        "box": [
+          27,
+          487.08080218000003,
+          574,
+          590.045
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          590.045,
+          574,
+          681.465
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          681.465,
+          574,
+          788.12
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          22,
+          574,
+          123.29
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          123.29,
+          574,
+          209.70499999999998
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          209.70499999999998,
+          574,
+          296.125
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          296.125,
+          574,
+          382.53999999999996
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          382.53999999999996,
+          574,
+          486.69
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_01",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 1",
+    "level": 1,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_01_01.png",
+      "notation/ten_levels_sweep_picking_level_01_02.png",
+      "notation/ten_levels_sweep_picking_level_01_03.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          27,
+          114.27501217999998,
+          574,
+          218.18
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          218.18,
+          574,
+          311.37422617999994
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          311.37422617999994,
+          367.47,
+          416.0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_02",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 2",
+    "level": 2,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_02_01.png",
+      "notation/ten_levels_sweep_picking_level_02_02.png",
+      "notation/ten_levels_sweep_picking_level_02_03.png",
+      "notation/ten_levels_sweep_picking_level_02_04.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          367.47,
+          311.37422617999994,
+          574,
+          416.0
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          416.0,
+          574,
+          510.17
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          510.17,
+          574,
+          603.3679261799999
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          603.3679261799999,
+          242.77,
+          710.3499999999999
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_03",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 3",
+    "level": 3,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_03_01.png",
+      "notation/ten_levels_sweep_picking_level_03_02.png",
+      "notation/ten_levels_sweep_picking_level_03_03.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          242.77,
+          603.3679261799999,
+          574,
+          710.3499999999999
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          710.3499999999999,
+          574,
+          807
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          22,
+          574,
+          130.0285551799999
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_04",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 4",
+    "level": 4,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_04_01.png",
+      "notation/ten_levels_sweep_picking_level_04_02.png",
+      "notation/ten_levels_sweep_picking_level_04_03.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          27,
+          130.0285551799999,
+          574,
+          245.25
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          245.25,
+          574,
+          342.11571718000005
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          342.11571718000005,
+          378.49,
+          457.475
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_05",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 5",
+    "level": 5,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_05_01.png",
+      "notation/ten_levels_sweep_picking_level_05_02.png",
+      "notation/ten_levels_sweep_picking_level_05_03.png",
+      "notation/ten_levels_sweep_picking_level_05_04.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          378.49,
+          342.11571718000005,
+          574,
+          457.475
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          457.475,
+          574,
+          555.66
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          555.66,
+          574,
+          651.2287441799999
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          651.2287441799999,
+          262.74,
+          776.96
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_06",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 6",
+    "level": 6,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_06_01.png",
+      "notation/ten_levels_sweep_picking_level_06_02.png",
+      "notation/ten_levels_sweep_picking_level_06_03.png",
+      "notation/ten_levels_sweep_picking_level_06_04.png",
+      "notation/ten_levels_sweep_picking_level_06_05.png",
+      "notation/ten_levels_sweep_picking_level_06_06.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          262.74,
+          651.2287441799999,
+          574,
+          776.96
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          22,
+          574,
+          154.745
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          154.745,
+          574,
+          262.135
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          262.135,
+          574,
+          368.805
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          368.805,
+          574,
+          480.53831018
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          480.53831018,
+          160.21,
+          595.755
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_07",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 7",
+    "level": 7,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_07_01.png",
+      "notation/ten_levels_sweep_picking_level_07_02.png",
+      "notation/ten_levels_sweep_picking_level_07_03.png",
+      "notation/ten_levels_sweep_picking_level_07_04.png",
+      "notation/ten_levels_sweep_picking_level_07_05.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 3,
+        "box": [
+          160.21,
+          480.53831018,
+          574,
+          595.755
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          595.755,
+          574,
+          696.75
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          696.75,
+          574,
+          807
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          22,
+          574,
+          140.135
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          140.135,
+          574,
+          237.08465618000002
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_08",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 8",
+    "level": 8,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_08_01.png",
+      "notation/ten_levels_sweep_picking_level_08_02.png",
+      "notation/ten_levels_sweep_picking_level_08_03.png",
+      "notation/ten_levels_sweep_picking_level_08_04.png",
+      "notation/ten_levels_sweep_picking_level_08_05.png",
+      "notation/ten_levels_sweep_picking_level_08_06.png",
+      "notation/ten_levels_sweep_picking_level_08_07.png",
+      "notation/ten_levels_sweep_picking_level_08_08.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 4,
+        "box": [
+          27,
+          237.08465618000002,
+          574,
+          358.08000000000004
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          358.08000000000004,
+          574,
+          469.705
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          469.705,
+          574,
+          581.3299999999999
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          581.3299999999999,
+          574,
+          692.955
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          692.955,
+          574,
+          807
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          22,
+          574,
+          146.55
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          146.55,
+          574,
+          258.17499999999995
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          258.17499999999995,
+          574,
+          370.72823418
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_09",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 9",
+    "level": 9,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_09_01.png",
+      "notation/ten_levels_sweep_picking_level_09_02.png",
+      "notation/ten_levels_sweep_picking_level_09_03.png",
+      "notation/ten_levels_sweep_picking_level_09_04.png",
+      "notation/ten_levels_sweep_picking_level_09_05.png",
+      "notation/ten_levels_sweep_picking_level_09_06.png",
+      "notation/ten_levels_sweep_picking_level_09_07.png",
+      "notation/ten_levels_sweep_picking_level_09_08.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 5,
+        "box": [
+          27,
+          370.72823418,
+          574,
+          490.98
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          490.98,
+          574,
+          601.865
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          601.865,
+          574,
+          718.26
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          22,
+          574,
+          146.51500000000001
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          146.51500000000001,
+          574,
+          257.4
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          257.4,
+          574,
+          368.28499999999997
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          368.28499999999997,
+          574,
+          479.89
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          479.89,
+          574,
+          592.4251191799999
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_sweep_picking_level_10",
+    "library": "10 Levels",
+    "technique": "Sweep picking",
+    "title": "Level 10",
+    "level": 10,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_sweep_picking_level_10_01.png",
+      "notation/ten_levels_sweep_picking_level_10_02.png",
+      "notation/ten_levels_sweep_picking_level_10_03.png",
+      "notation/ten_levels_sweep_picking_level_10_04.png",
+      "notation/ten_levels_sweep_picking_level_10_05.png",
+      "notation/ten_levels_sweep_picking_level_10_06.png",
+      "notation/ten_levels_sweep_picking_level_10_07.png",
+      "notation/ten_levels_sweep_picking_level_10_08.png",
+      "notation/ten_levels_sweep_picking_level_10_09.png",
+      "notation/ten_levels_sweep_picking_level_10_10.png",
+      "notation/ten_levels_sweep_picking_level_10_11.png"
+    ],
+    "source": "sources/ten_levels_sweep_picking.pdf",
+    "source_name": "10 Levels Of Sweep Picking (Tab).pdf",
+    "source_sha256": "25cb4d92fd92b8ab0a2987b47924b943e792468a06a08e3e802d9284359ad67c",
+    "clips": [
+      {
+        "page": 6,
+        "box": [
+          27,
+          592.4251191799999,
+          574,
+          718.19
+        ]
+      },
+      {
+        "page": 7,
+        "box": [
+          27,
+          22,
+          574,
+          146.55
+        ]
+      },
+      {
+        "page": 7,
+        "box": [
+          27,
+          146.55,
+          574,
+          255.195
+        ]
+      },
+      {
+        "page": 7,
+        "box": [
+          27,
+          255.195,
+          574,
+          365.92999999999995
+        ]
+      },
+      {
+        "page": 7,
+        "box": [
+          27,
+          365.92999999999995,
+          574,
+          480.29999999999995
+        ]
+      },
+      {
+        "page": 7,
+        "box": [
+          27,
+          480.29999999999995,
+          574,
+          594.6700000000001
+        ]
+      },
+      {
+        "page": 7,
+        "box": [
+          27,
+          594.6700000000001,
+          574,
+          713.16
+        ]
+      },
+      {
+        "page": 8,
+        "box": [
+          27,
+          22,
+          574,
+          149.29500000000002
+        ]
+      },
+      {
+        "page": 8,
+        "box": [
+          27,
+          149.29500000000002,
+          574,
+          259.45500000000004
+        ]
+      },
+      {
+        "page": 8,
+        "box": [
+          27,
+          259.45500000000004,
+          574,
+          360.405
+        ]
+      },
+      {
+        "page": 8,
+        "box": [
+          27,
+          360.405,
+          574,
+          467.59
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_01",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 1",
+    "level": 1,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_01_01.png",
+      "notation/ten_levels_tapping_level_01_02.png",
+      "notation/ten_levels_tapping_level_01_03.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          27,
+          114.27501217999998,
+          574,
+          216.495
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          216.495,
+          574,
+          309.0931191799999
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          309.0931191799999,
+          388.24,
+          411.31
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_02",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 2",
+    "level": 2,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_02_01.png",
+      "notation/ten_levels_tapping_level_02_02.png",
+      "notation/ten_levels_tapping_level_02_03.png",
+      "notation/ten_levels_tapping_level_02_04.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          388.24,
+          309.0931191799999,
+          574,
+          411.31
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          411.31,
+          574,
+          503.565
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          503.565,
+          574,
+          596.16949218
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          596.16949218,
+          221.22,
+          702.21
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_03",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 3",
+    "level": 3,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_03_01.png",
+      "notation/ten_levels_tapping_level_03_02.png",
+      "notation/ten_levels_tapping_level_03_03.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 1,
+        "box": [
+          221.22,
+          596.16949218,
+          574,
+          702.21
+        ]
+      },
+      {
+        "page": 1,
+        "box": [
+          27,
+          702.21,
+          574,
+          807
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          22,
+          574,
+          129.94351717999996
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_04",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 4",
+    "level": 4,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_04_01.png",
+      "notation/ten_levels_tapping_level_04_02.png",
+      "notation/ten_levels_tapping_level_04_03.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          27,
+          129.94351717999996,
+          574,
+          235.99
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          235.99,
+          574,
+          329.76398918
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          329.76398918,
+          342.41,
+          434.535
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_05",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 5",
+    "level": 5,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_05_01.png",
+      "notation/ten_levels_tapping_level_05_02.png",
+      "notation/ten_levels_tapping_level_05_03.png",
+      "notation/ten_levels_tapping_level_05_04.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          342.41,
+          329.76398918,
+          574,
+          434.535
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          434.535,
+          574,
+          526.79
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          526.79,
+          574,
+          619.39154418
+        ]
+      },
+      {
+        "page": 2,
+        "box": [
+          27,
+          619.39154418,
+          254.0,
+          736.42
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_06",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 6",
+    "level": 6,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_06_01.png",
+      "notation/ten_levels_tapping_level_06_02.png",
+      "notation/ten_levels_tapping_level_06_03.png",
+      "notation/ten_levels_tapping_level_06_04.png",
+      "notation/ten_levels_tapping_level_06_05.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 2,
+        "box": [
+          254.0,
+          619.39154418,
+          574,
+          736.42
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          22,
+          574,
+          132.0
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          132.0,
+          574,
+          234.17000000000002
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          234.17000000000002,
+          574,
+          341.44
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          341.44,
+          245.27,
+          436.35
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_07",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 7",
+    "level": 7,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_07_01.png",
+      "notation/ten_levels_tapping_level_07_02.png",
+      "notation/ten_levels_tapping_level_07_03.png",
+      "notation/ten_levels_tapping_level_07_04.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 3,
+        "box": [
+          245.27,
+          341.44,
+          574,
+          436.35
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          436.35,
+          574,
+          521.2049999999999
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          521.2049999999999,
+          574,
+          606.065
+        ]
+      },
+      {
+        "page": 3,
+        "box": [
+          27,
+          606.065,
+          574,
+          691.2648161799999
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_08",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 8",
+    "level": 8,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_08_01.png",
+      "notation/ten_levels_tapping_level_08_02.png",
+      "notation/ten_levels_tapping_level_08_03.png",
+      "notation/ten_levels_tapping_level_08_04.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 3,
+        "box": [
+          27,
+          691.2648161799999,
+          574,
+          807
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          22,
+          574,
+          118.345
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          118.345,
+          574,
+          210.605
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          210.605,
+          574,
+          303.2055991799999
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_09",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 9",
+    "level": 9,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_09_01.png",
+      "notation/ten_levels_tapping_level_09_02.png",
+      "notation/ten_levels_tapping_level_09_03.png",
+      "notation/ten_levels_tapping_level_09_04.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 4,
+        "box": [
+          27,
+          303.2055991799999,
+          574,
+          416.475
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          416.475,
+          574,
+          521.6700000000001
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          521.6700000000001,
+          574,
+          629.9200000000001
+        ]
+      },
+      {
+        "page": 4,
+        "box": [
+          27,
+          629.9200000000001,
+          574,
+          745.0
+        ]
+      }
+    ]
+  },
+  {
+    "key": "pdf_ten_levels_tapping_level_10",
+    "library": "10 Levels",
+    "technique": "Tapping",
+    "title": "Level 10",
+    "level": 10,
+    "bpm": 60,
+    "images": [
+      "notation/ten_levels_tapping_level_10_01.png",
+      "notation/ten_levels_tapping_level_10_02.png",
+      "notation/ten_levels_tapping_level_10_03.png",
+      "notation/ten_levels_tapping_level_10_04.png",
+      "notation/ten_levels_tapping_level_10_05.png",
+      "notation/ten_levels_tapping_level_10_06.png",
+      "notation/ten_levels_tapping_level_10_07.png",
+      "notation/ten_levels_tapping_level_10_08.png",
+      "notation/ten_levels_tapping_level_10_09.png"
+    ],
+    "source": "sources/ten_levels_tapping.pdf",
+    "source_name": "10 Levels Of Tapping (Tab).pdf",
+    "source_sha256": "da6b491b10ab13a7d8df97f810bc07e12921e4b6e3868afcf5f7b8c314453de3",
+    "clips": [
+      {
+        "page": 5,
+        "box": [
+          27,
+          35.13406878000001,
+          574,
+          144.515
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          144.515,
+          574,
+          249.315
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          249.315,
+          574,
+          354.11
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          354.11,
+          574,
+          462.245
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          462.245,
+          574,
+          566.5250000000001
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          566.5250000000001,
+          574,
+          667.45
+        ]
+      },
+      {
+        "page": 5,
+        "box": [
+          27,
+          667.45,
+          574,
+          779.04
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          22,
+          574,
+          129.97
+        ]
+      },
+      {
+        "page": 6,
+        "box": [
+          27,
+          129.97,
+          574,
+          241.56
+        ]
+      }
+    ]
+  }
+]
