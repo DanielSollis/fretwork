@@ -12,16 +12,16 @@ exceptions. License texts are in `licenses/`. Source code for these components:
 You may modify these libraries and reverse engineer this application to debug
 those modifications. The Python application source and build recipe accompany
 this executable; rebuilding against compatible modified PySide6/Qt libraries
-recombines the application with your changes. A one-file PyInstaller build
-extracts its dynamically loaded libraries into a temporary directory at launch.
+recombines the application with your changes. The PyInstaller folder build keeps
+its dynamically loaded libraries in the `_internal` folder beside the executable.
 
 Python 3.12.3 is Copyright Python Software Foundation and contributors; see
 `licenses/PYTHON-LICENSE.txt`. https://www.python.org/downloads/release/python-3123/
 
-PyInstaller 6.6.0 is distributed under GPL v2 or later with an exception allowing
+PyInstaller 6.22.3 is distributed under GPL v2 or later with an exception allowing
 distribution of bundled applications under their own terms. Its bootloader is
 included in the executable. See `licenses/PYINSTALLER-COPYING.txt` and
-https://github.com/pyinstaller/pyinstaller/tree/v6.6.0 for source.
+https://github.com/pyinstaller/pyinstaller/tree/v6.22.3 for source.
 
 No Oolimo source code, artwork, or recorded audio is included.
 

@@ -8,8 +8,8 @@ from PySide6.QtCore import Qt, QUrl, QTimer
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile
 from PySide6.QtWebEngineWidgets import QWebEngineView
-from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
-    QPushButton, QListWidget, QListWidgetItem, QFrame, QSplitter, QComboBox, QSizePolicy)
+from PySide6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
+    QPushButton, QTreeWidget, QTreeWidgetItem, QFrame, QSplitter, QComboBox, QSizePolicy)
 
 EXAMPLE_URL = 'https://www.songsterr.com/a/wsa/opeth-grand-conjuration-tab-s49528'
 
@@ -115,13 +115,24 @@ class SongsterrPage(QWebEnginePage):
 
 
 def create_song_viewer(storage_folder, parent):
-    profile = QWebEngineProfile.defaultProfile()
-    profile.setPersistentStoragePath(str(Path(storage_folder) / 'storage'))
-    profile.setCachePath(str(Path(storage_folder) / 'cache'))
     view = QWebEngineView(parent)
+    # Qt's default profile is private: setting its storage path does not make
+    # cookies persistent. A named profile retains normal website sessions.
+    storage_folder = Path(storage_folder).resolve()
+    storage_folder.mkdir(parents=True, exist_ok=True)
+    profile = QWebEngineProfile('FretworkSongsterr', view)
+    profile.setPersistentStoragePath(str(storage_folder / 'storage'))
+    profile.setCachePath(str(storage_folder / 'cache'))
+    profile.setHttpCacheType(QWebEngineProfile.HttpCacheType.DiskHttpCache)
+    profile.setPersistentCookiesPolicy(QWebEngineProfile.PersistentCookiesPolicy.ForcePersistentCookies)
     page = SongsterrPage(profile, view)
     page.newWindowRequested.connect(lambda request: QDesktopServices.openUrl(request.requestedUrl()) if request.requestedUrl().scheme() in ('https', 'http') else None)
     view.setPage(page)
+    # Flush the on-disk profile before QApplication exits, after releasing its
+    # page. Qt processes these deferred deletions during aboutToQuit.
+    app = QApplication.instance()
+    app.aboutToQuit.connect(page.deleteLater)
+    app.aboutToQuit.connect(profile.deleteLater)
     return view
 
 
@@ -158,9 +169,14 @@ class SongsPage(QWidget):
         left_layout = QVBoxLayout(left)
         left_layout.setContentsMargins(12, 14, 12, 12)
         left_layout.addWidget(QLabel('SAVED SONGS'))
-        self.song_list = QListWidget()
+        self.song_list = QTreeWidget()
+        self.song_list.setHeaderHidden(True)
+        self.song_list.setExpandsOnDoubleClick(False)
+        self.song_list.setAccessibleName('Saved songs grouped by collapsible band')
+        self.song_list.setStyleSheet('QTreeWidget { background: #f8fafb; border: none; outline: none; font-size: 12px; } QTreeWidget::item { padding: 6px; } QTreeWidget::item:selected { background: #e4f2eb; color: #182b36; }')
         self.song_list.setMinimumWidth(180)
-        self.song_list.currentRowChanged.connect(lambda _: self.select_song(self.selected_song_index()))
+        self.song_list.currentItemChanged.connect(self.selection_changed)
+        self.song_list.itemClicked.connect(self.toggle_band)
         left_layout.addWidget(self.song_list, 1)
         self.remove_button = QPushButton('Remove selected song')
         self.remove_button.clicked.connect(self.remove_song)
@@ -201,39 +217,62 @@ class SongsPage(QWidget):
         self.load_timer.setSingleShot(True)
         self.load_timer.setInterval(30000)
         self.load_timer.timeout.connect(lambda: self.status.setText('Still loading Songsterr. Check your connection, or use Reload / Open in browser.'))
-        self.refresh_list(0 if self.library.songs else None)
+        self.refresh_list()
 
     def selected_song_index(self):
         item = self.song_list.currentItem()
-        index = item.data(Qt.ItemDataRole.UserRole) if item else None
+        index = item.data(0, Qt.ItemDataRole.UserRole) if item else None
         return index if isinstance(index, int) else -1
 
-    def refresh_list(self, selected=None):
+    def selection_changed(self, *_):
+        index = self.selected_song_index()
+        self.remove_button.setEnabled(index >= 0)
+        self.browser_button.setEnabled(index >= 0)
+        self.select_song(index)
+
+    def toggle_band(self, item, _column):
+        if item.parent() is None:
+            item.setExpanded(not item.isExpanded())
+
+    def refresh_list(self, selected=None, reveal_selected=False):
+        expanded = {self.song_list.topLevelItem(i).text(0).casefold()
+                    for i in range(self.song_list.topLevelItemCount())
+                    if self.song_list.topLevelItem(i).isExpanded()}
+        current = self.song_list.currentItem()
+        reveal_selected = reveal_selected or bool(current and current.parent()
+            and current.parent().isExpanded() and self.selected_song_index() == selected)
         self.song_list.blockSignals(True)
         self.song_list.clear()
         previous_band = None
+        selected_item = None
         songs = sorted(enumerate(self.library.songs), key=lambda entry: (
             (entry[1]['artist'].strip() or 'Unknown band').casefold(), entry[1]['title'].casefold()))
         for index, song in songs:
             band = song['artist'].strip() or 'Unknown band'
             if band.casefold() != previous_band:
-                heading = QListWidgetItem(band)
-                heading.setFlags(Qt.ItemFlag.ItemIsEnabled)
-                font = heading.font()
+                heading = QTreeWidgetItem([band])
+                font = heading.font(0)
                 font.setBold(True)
-                heading.setFont(font)
-                self.song_list.addItem(heading)
+                heading.setFont(0, font)
+                self.song_list.addTopLevelItem(heading)
                 previous_band = band.casefold()
-            item = QListWidgetItem('    ' + song['title'])
-            item.setData(Qt.ItemDataRole.UserRole, index)
-            item.setToolTip(song['url'])
-            self.song_list.addItem(item)
+            item = QTreeWidgetItem(heading, [song['title']])
+            item.setData(0, Qt.ItemDataRole.UserRole, index)
+            item.setToolTip(0, song['url'])
             if index == selected:
-                self.song_list.setCurrentItem(item)
+                selected_item = item
+        for i in range(self.song_list.topLevelItemCount()):
+            heading = self.song_list.topLevelItem(i)
+            heading.setExpanded(heading.text(0).casefold() in expanded or bool(
+                reveal_selected and selected_item and selected_item.parent() is heading))
+        # Selecting a hidden child makes Qt expand its band during layout.
+        # Keep closed bands closed and restore selection only when visible.
+        if selected_item and selected_item.parent().isExpanded():
+            self.song_list.setCurrentItem(selected_item)
         self.song_list.blockSignals(False)
-        self.remove_button.setEnabled(bool(self.library.songs))
+        self.remove_button.setEnabled(self.selected_song_index() >= 0)
         self.reload_button.setEnabled(bool(self.library.songs))
-        self.browser_button.setEnabled(bool(self.library.songs))
+        self.browser_button.setEnabled(self.selected_song_index() >= 0)
 
     def activate(self):
         self.active = True
@@ -245,7 +284,7 @@ class SongsPage(QWidget):
         except (ValueError, OSError) as exc:
             self.status.setText('Could not add song: ' + str(exc))
             return
-        self.refresh_list(index)
+        self.refresh_list(index, reveal_selected=True)
         self.select_song(index)
 
     def select_song(self, index):

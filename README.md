@@ -4,7 +4,7 @@ A native Windows guitar practice app. The chord, scale, interval, and exercise
 tools run offline. Songs displays online Songsterr tabs inside the desktop app.
 
 The app uses a white theme. **Chord lab**, **Scale explorer**, **Intervals**,
-**Exercises**, and **Songs** are separate tabs.
+**Exercises**, **Songs**, and **Chord progressions** are separate tabs.
 
 ## Songs
 
@@ -18,11 +18,18 @@ or bypass Songsterr restrictions. Internet is required to display and play songs
 Duplicate URLs for the same song select the existing entry. The displayed song
 title and artist update from Songsterr when the page loads. The library groups
 songs under band headings and sorts titles alphabetically within each band.
+Band headings start collapsed. Click a heading or its arrow to show or hide its
+songs. Adding a song opens its band; other bands keep their current state.
 Songs without an artist appear under **Unknown band** until their page loads.
 Track-specific URLs such as `s296t1` keep their selected track. Songs remain saved
 between sessions in `%LOCALAPPDATA%\Fretwork\songs.json`; the viewer stores its
 site data separately in `songsterr_browser`. **Remove selected song** removes the
-saved link. The shared metronome stays available across all five tabs.
+saved link. The shared metronome stays available across all six tabs.
+
+The viewer uses a persistent browser profile, retaining site cookies and login
+sessions between launches. Songsterr may still require its own CAPTCHA checks;
+complete them manually, or use **Open in browser** to use your regular browser's
+separate session. Fretwork does not bypass site verification.
 
 ## Exercises
 
@@ -80,7 +87,7 @@ green. Uncheck it to restore the plain view. All note names use sharps.
 Use the tuning selector as needed; a tuning change keeps the
 reference position selected and updates its pitch. Arrow keys move the selected
 reference. **Clear reference** restores note names across the fretboard. The
-shared metronome continues to work on all five tabs.
+shared metronome continues to work on all six tabs.
 
 ## Metronome
 
@@ -94,6 +101,8 @@ so you can hear chords over the metronome. Closing the app stops the metronome.
 ## Run
 
 Double-click **dist/Fretwork.exe**. No server or Python installation is required.
+Keep the **dist/_internal** folder beside the executable. Libraries stay in this
+folder so launching Fretwork does not unpack them into a temporary directory.
 Songs needs internet; the other tools work offline. Windows may show an unknown publisher message
 because this development build is not code-signed.
 
@@ -135,11 +144,55 @@ mark roots; pale green circles mark other scale tones. Switch between note names
 and scale degrees, and hover a note to inspect its octave,
 string, fret, and degree. The card below shows the notes and degree formula.
 
+Click **Save scale** to name a favorite containing the current root, scale and
+tuning. Select a favorite and click **Load saved**, or double-click it, to restore
+all three together. **Remove** deletes the selected favorite. Saved scales persist
+between launches in `%LOCALAPPDATA%\Fretwork\scales.json`, independently of saved
+chords and exercise progress.
+
 Includes major, natural minor, major/minor pentatonic, blues, harmonic minor,
-ascending melodic minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, whole tone,
-and chromatic. Melodic minor uses the ascending form throughout the map. Scale
+ascending melodic minor, Dorian, Phrygian, Phrygian dominant, Lydian, Mixolydian, Locrian, whole tone,
+whole–half diminished, half–whole diminished, and chromatic. Melodic minor uses the ascending form throughout the map. Scale
 and chord tuning selectors are independent. Accidentals use sharp pitch-class
 spelling, so theoretical spellings such as E♯ may be displayed as F.
+
+Enable **Highlight scale box** and use the **← / →** buttons to cycle through
+patterns. The arrows sit together, followed by the current pattern name. Pentatonic and blues scales
+have the five connected boxes; major pentatonic uses the relative minor's box
+numbering. Seven-note scales have seven **three-notes-per-string** patterns;
+diminished scales have eight **four-notes-per-string** patterns, identified by
+their starting degree. Selected notes retain their green styling;
+other scale notes fade. The neck extends beyond fret 15 when necessary.
+Patterns entirely above fret 12 are moved down an octave. These movable shapes
+support Standard, Half step down, and Drop D tunings; other tunings retain the full scale
+map. Whole tone and chromatic do not have supplied box patterns.
+
+Drop D shapes preserve the upper five strings and move the sixth-string notes
+two frets higher to compensate for the lower tuning.
+
+Enable **Show chord**, then pick a chord from the single list, ordered by scale
+degree with Roman numerals (for example, **I · C**, **ii · Dm**, or **V7 · G7**).
+Seven-note scales show each degree's triad followed by its seventh chord,
+built by stacking thirds within the scale. Other scales, such as pentatonic and
+diminished, show triads and seventh chords whose notes fit, ordered by degree;
+these do not assume seven-note harmonization. Suspended and power chords are
+excluded from this list. Choices update when the scale or key changes.
+**Chord notes** marks its tones across the scale map in blue.
+**Playable shapes** shows one compact voicing at a time; use the adjacent
+arrows to move through shapes. Frets are listed string 6 to string 1, with × for muted
+strings. Shapes use the selected tuning, including Drop D, and inversions show
+their bass note. Other scale notes remain faded for context. **Show chord** and
+**Highlight scale box** are mutually exclusive: enabling either turns the other
+off. Both can also be turned off to show the full scale.
+
+## Chord progressions
+
+Choose a key, Major or Minor mode, and a common Roman-numeral progression.
+The chord names update with the key. Click a chord to see its standard-tuning
+shape, notes and intervals. **Hear chord** plays the selected chord; **Open in
+Chord lab** loads its shape into Chord lab, where it can be edited or saved.
+Minor progressions with an uppercase V use a major dominant chord with the
+raised seventh. The shared metronome stays available on this tab.
 
 ## Develop and build
 
@@ -152,9 +205,12 @@ python -m unittest discover -s tests -v
 .\build.ps1
 ```
 
-The build script creates a single-file, windowed executable at
-`dist/Fretwork.exe`. First launch may take a few seconds while bundled Qt files
-are extracted. PySide6 / Qt licensing notices are included alongside the build
+The build script creates a windowed executable at `dist/Fretwork.exe` with its
+dependencies in `dist/_internal`. It verifies the app and embedded browser before
+updating the installed copy, keeping the executable path stable for shortcuts.
+It uses `.venv-build/Scripts/python.exe` when that local build environment exists,
+and otherwise uses `python` from PATH.
+PySide6 / Qt licensing notices are included alongside the build
 in `dist/THIRD_PARTY_NOTICES.md` and `dist/licenses/`.
 
 Inspired by the interaction of the [Oolimo chord analyzer](https://www.oolimo.com/en/guitar-chords/analyze).

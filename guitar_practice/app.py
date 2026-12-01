@@ -5,6 +5,7 @@ import os
 import random
 import struct
 import sys
+import tempfile
 import threading
 import wave
 from pathlib import Path
@@ -13,13 +14,18 @@ from guitar_practice.metronome import MetronomeBar
 from guitar_practice.interval_explorer import IntervalExplorer
 from guitar_practice.exercises import ExercisesPage
 from guitar_practice.songs import SongsPage
+from guitar_practice.scale_tools import common_scale_boxes
+from guitar_practice.scale_favorites import ScaleFavorites
+from guitar_practice.progressions import ProgressionsPage
+from guitar_practice.scale_chords import CHORD_TYPES, chord_degree, chord_voicings, scale_chord_choices
 from guitar_practice.theme import BG, PANEL, TEXT, MUTED, ACCENT, BORDER, FRET, STRING, DOT
 
 from PySide6.QtCore import Qt, QRectF, Signal, QTimer, QUrl
 from PySide6.QtGui import QColor, QFont, QPainter, QPen, QIcon
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
     QHBoxLayout, QLabel, QPushButton, QComboBox, QFrame, QListWidget,
-    QInputDialog, QMessageBox, QAbstractItemView, QSizePolicy, QTabWidget, QScrollArea)
+    QInputDialog, QMessageBox, QAbstractItemView, QSizePolicy, QTabWidget, QScrollArea,
+    QCheckBox)
 
 from guitar_practice.theory import (STANDARD, TUNINGS, PRESETS, analyze,
     sounding_notes, note_name, interval_name, SCALES, scale_positions)
@@ -172,65 +178,101 @@ class ScaleFretboard(QWidget):
         self.tuning = STANDARD
         self.flats = False
         self.labels = 'Notes'
+        self.highlighted = frozenset()
+        self.max_fret = 15
+        self.chord_root = 0
+        self.chord_pitches = frozenset()
+        self.chord_shape = None
         self.setMinimumSize(760, 330)
         self.setMouseTracking(True)
         self.setAccessibleName('Scale fretboard, open strings through fret 15')
 
     def geometry_values(self):
-        return 94, 56, (self.width() - 118) / 15, (self.height() - 102) / 5
+        return 94, 56, (self.width() - 118) / self.max_fret, (self.height() - 102) / 5
 
     def paintEvent(self, event):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         x0, y0, fw, sh = self.geometry_values()
         p.setFont(QFont('Segoe UI', 10))
-        for fret in range(16):
+        for fret in range(self.max_fret + 1):
             cx = 65 if fret == 0 else x0 + (fret - .5) * fw
             p.setPen(QColor(MUTED))
             p.drawText(QRectF(cx - 20, 8, 40, 24), Qt.AlignmentFlag.AlignCenter, 'O' if fret == 0 else str(fret))
             p.setPen(QPen(QColor('#657781' if fret == 0 else FRET), 4 if fret == 0 else 1))
             p.drawLine(int(x0 + fret * fw), int(y0 - 20), int(x0 + fret * fw), int(y0 + 5 * sh + 20))
-            if fret in (3, 5, 7, 9, 12, 15):
+            if fret in (3, 5, 7, 9, 12, 15, 17, 19, 21, 24):
                 cx = x0 + (fret - .5) * fw
                 p.setPen(Qt.PenStyle.NoPen)
                 p.setBrush(QColor('#d4dde2'))
-                for offset in (-8, 8) if fret == 12 else (0,):
+                for offset in (-8, 8) if fret % 12 == 0 else (0,):
                     p.drawEllipse(QRectF(cx - 3, y0 + 2.5 * sh + offset - 3, 6, 6))
         for string in range(6):
             y = y0 + (5 - string) * sh
             p.setPen(QPen(QColor(STRING), 1 + (5 - string) * .2))
-            p.drawLine(int(x0), int(y), int(x0 + 15 * fw), int(y))
+            p.drawLine(int(x0), int(y), int(x0 + self.max_fret * fw), int(y))
             p.setPen(QColor(MUTED))
             p.drawText(QRectF(0, y - 14, 36, 28), Qt.AlignmentFlag.AlignCenter, note_name(self.tuning[string], self.flats))
         radius = min(17, fw * .43, sh * .43)
-        for string, fret, pitch, degree in scale_positions(self.root, self.scale, self.tuning):
+        for string, fret, pitch, degree in self.visible_positions():
             cx = 65 if fret == 0 else x0 + (fret - .5) * fw
             y = y0 + (5 - string) * sh
             is_root = pitch % 12 == self.root
-            p.setPen(QPen(QColor(ACCENT if is_root else '#a9c9b9'), 1))
-            p.setBrush(QColor(ACCENT if is_root else DOT))
+            selected = (string, fret) in self.highlighted
+            chord_note = pitch % 12 in self.chord_pitches
+            chord_selected = chord_note and (self.chord_shape is None or (string, fret) in self.chord_shape)
+            outside = (pitch - self.root) % 12 not in SCALES[self.scale][0]
+            if self.chord_pitches:
+                opacity = 1 if chord_selected else .18
+                if self.highlighted and not selected and self.chord_shape is None:
+                    opacity = min(opacity, .25)
+            else:
+                opacity = .22 if self.highlighted and not selected else 1
+            p.setOpacity(opacity)
+            chord_tonic = chord_selected and pitch % 12 == self.chord_root
+            if chord_selected:
+                border = '#7050a0' if outside else '#2466a0'
+                fill = border if chord_tonic else '#eee6f7' if outside else '#dceeff'
+            else:
+                border, fill = (ACCENT, ACCENT) if is_root else ('#a9c9b9', DOT)
+            p.setPen(QPen(QColor(border), 2 if selected or chord_selected else 1))
+            p.setBrush(QColor(fill))
             p.drawEllipse(QRectF(cx - radius, y - radius, 2 * radius, 2 * radius))
             p.setFont(QFont('Segoe UI', 9, QFont.Weight.Bold))
-            p.setPen(QColor('#ffffff' if is_root else TEXT))
+            p.setPen(QColor('#ffffff' if chord_tonic or (is_root and not chord_selected) else TEXT))
             text = degree if self.labels == 'Intervals' else note_name(pitch, self.flats)
             p.drawText(QRectF(cx - 20, y - 15, 40, 30), Qt.AlignmentFlag.AlignCenter, text)
+        p.setOpacity(1)
         p.end()
+
+    def visible_positions(self):
+        intervals, degrees = SCALES[self.scale]
+        degree_map = dict(zip(intervals, degrees))
+        return [(s, f, pitch + f, degree_map.get((pitch + f - self.root) % 12,
+                    SCALES['Chromatic'][1][(pitch + f - self.root) % 12]))
+                for s, pitch in enumerate(self.tuning) for f in range(self.max_fret + 1)
+                if (pitch + f - self.root) % 12 in degree_map or
+                (pitch + f) % 12 in self.chord_pitches and
+                (self.chord_shape is None or (s, f) in self.chord_shape)]
 
     def mouseMoveEvent(self, event):
         x0, y0, fw, sh = self.geometry_values()
         row = round((event.position().y() - y0) / sh)
         x = event.position().x()
         fret = 0 if 45 <= x < x0 else int((x - x0) / fw) + 1 if x >= x0 else -1
-        for string, f, pitch, degree in scale_positions(self.root, self.scale, self.tuning):
+        for string, f, pitch, degree in self.visible_positions():
             if 5 - string == row and f == fret and abs(event.position().y() - (y0 + row * sh)) < 20:
                 self.setToolTip(f'{note_name(pitch, self.flats, True)} · degree {degree} · string {6 - string} · ' + ('open' if f == 0 else f'fret {f}'))
+                if pitch % 12 in self.chord_pitches:
+                    self.setToolTip(self.toolTip() + ' · chord tone' + (' · outside selected scale' if (pitch - self.root) % 12 not in SCALES[self.scale][0] else ''))
                 return
         self.setToolTip('')
 
 
 class ScaleExplorer(QWidget):
-    def __init__(self):
+    def __init__(self, storage_path=None):
         super().__init__()
+        self.favorites = ScaleFavorites(storage_path or Path(os.getenv('LOCALAPPDATA', str(Path.home()))) / 'Fretwork' / 'scales.json')
         layout = QVBoxLayout(self)
         layout.setContentsMargins(32, 24, 32, 24)
         layout.setSpacing(18)
@@ -249,18 +291,70 @@ class ScaleExplorer(QWidget):
             field.addWidget(widget)
             selectors.addLayout(field, stretch)
         layout.addLayout(selectors)
+        box_row = QHBoxLayout()
+        box_row.setSpacing(6)
+        self.highlight_boxes = QCheckBox('Highlight scale box')
+        self.box_index = 0
+        self.boxes = ()
+        self.previous_box = QPushButton('←')
+        self.previous_box.setAccessibleName('Previous scale box')
+        self.previous_box.setToolTip('Previous scale box')
+        self.previous_box.setFixedWidth(36)
+        self.box_name = QLabel()
+        self.box_name.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        self.next_box = QPushButton('→')
+        self.next_box.setAccessibleName('Next scale box')
+        self.next_box.setToolTip('Next scale box')
+        self.next_box.setFixedWidth(36)
+        box_row.addWidget(self.highlight_boxes)
+        box_row.addWidget(self.previous_box)
+        box_row.addWidget(self.next_box)
+        box_row.addWidget(self.box_name)
+        chord_row = box_row
+        chord_row.addSpacing(14)
+        chord_row.addStretch()
+        self.show_chord = QCheckBox('Show chord')
+        self.chord_select = QComboBox()
+        self.chord_select.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+        self.chord_select.setAccessibleName('Chords in the selected scale')
+        self.chord_select.setToolTip('Scale-degree triads and seventh chords')
+        self.chord_options = {}
+        self.chord_view_select = QComboBox()
+        self.chord_view_select.addItems(['Chord notes', 'Playable shapes'])
+        self.chord_view_select.setAccessibleName('Chord overlay display')
+        self.previous_chord_shape = QPushButton('←')
+        self.previous_chord_shape.setFixedWidth(36)
+        self.previous_chord_shape.setAccessibleName('Previous chord shape')
+        self.previous_chord_shape.setToolTip('Previous playable chord shape')
+        self.next_chord_shape = QPushButton('→')
+        self.next_chord_shape.setFixedWidth(36)
+        self.next_chord_shape.setAccessibleName('Next chord shape')
+        self.next_chord_shape.setToolTip('Next playable chord shape')
+        self.chord_shape_index = 0
+        self.chord_shapes = ()
+        for widget in (self.show_chord, self.chord_select, self.chord_view_select,
+                       self.previous_chord_shape, self.next_chord_shape):
+            chord_row.addWidget(widget)
+        layout.addLayout(chord_row)
+        self.chord_info = QLabel()
+        self.chord_info.setWordWrap(True)
+        self.chord_info.setTextFormat(Qt.TextFormat.PlainText)
+        layout.addWidget(self.chord_info)
         panel = QFrame()
         panel.setObjectName('panel')
         panel_layout = QVBoxLayout(panel)
         panel_layout.setContentsMargins(18, 16, 18, 12)
         toolbar = QHBoxLayout()
-        toolbar.addWidget(QLabel('SCALE MAP   /   OPEN STRINGS – FRET 15'))
+        self.map_label = QLabel('SCALE MAP   /   OPEN STRINGS – FRET 15')
+        toolbar.addWidget(self.map_label)
         toolbar.addStretch()
         toolbar.addWidget(self.label_select)
         panel_layout.addLayout(toolbar)
         self.board = ScaleFretboard()
         panel_layout.addWidget(self.board)
-        panel_layout.addWidget(QLabel('Filled green = root   ·   Pale green = scale tone   ·   O = open string   ·   Hover a note for its position'))
+        self.map_legend = QLabel('Filled green = root   ·   Pale green = scale tone   ·   O = open string   ·   Hover a note for its position')
+        self.map_legend.setWordWrap(True)
+        panel_layout.addWidget(self.map_legend)
         layout.addWidget(panel)
         details = QFrame()
         details.setObjectName('panel')
@@ -268,19 +362,128 @@ class ScaleExplorer(QWidget):
         detail_layout.setContentsMargins(22, 18, 22, 18)
         self.scale_title = QLabel()
         self.scale_title.setObjectName('scaleTitle')
+        self.scale_title.setWordWrap(True)
+        self.scale_title.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         self.scale_notes = QLabel()
         self.scale_notes.setTextFormat(Qt.TextFormat.RichText)
+        self.scale_notes.setWordWrap(True)
         self.formula = QLabel()
+        self.formula.setWordWrap(True)
         detail_layout.addWidget(self.scale_title)
         detail_layout.addWidget(self.scale_notes)
         detail_layout.addWidget(self.formula)
-        layout.addWidget(details)
+        self.save_scale_button = QPushButton('Save scale')
+        self.save_scale_button.clicked.connect(self.save_scale)
+        selectors.addWidget(self.save_scale_button, alignment=Qt.AlignmentFlag.AlignBottom)
+        detail_layout.addStretch()
+        favorites_panel = QFrame()
+        favorites_panel.setObjectName('panel')
+        favorites_layout = QVBoxLayout(favorites_panel)
+        favorites_layout.setContentsMargins(20, 16, 20, 16)
+        favorites_layout.addWidget(QLabel('SAVED SCALES'))
+        self.saved_scales = QListWidget()
+        self.saved_scales.setWordWrap(False)
+        self.saved_scales.setAccessibleName('Saved root, scale and tuning favorites')
+        self.saved_scales.setMinimumHeight(90)
+        self.saved_scales.setMaximumHeight(120)
+        self.saved_scales.itemDoubleClicked.connect(lambda _: self.recall_scale())
+        favorites_layout.addWidget(self.saved_scales, 1)
+        favorite_actions = QHBoxLayout()
+        self.load_scale_button = QPushButton('Load saved')
+        self.load_scale_button.clicked.connect(self.recall_scale)
+        self.remove_scale_button = QPushButton('Remove')
+        self.remove_scale_button.clicked.connect(self.remove_scale)
+        favorite_actions.addWidget(self.load_scale_button)
+        favorite_actions.addWidget(self.remove_scale_button)
+        favorites_layout.addLayout(favorite_actions)
+        self.favorite_status = QLabel(self.favorites.load_error)
+        self.favorite_status.setTextFormat(Qt.TextFormat.PlainText)
+        self.favorite_status.setWordWrap(True)
+        self.favorite_status.setVisible(bool(self.favorites.load_error))
+        favorites_layout.addWidget(self.favorite_status)
+        lower = QHBoxLayout()
+        lower.addWidget(details, 3)
+        lower.addWidget(favorites_panel, 2)
+        layout.addLayout(lower)
         layout.addStretch()
         self.root_select.currentIndexChanged.connect(self.refresh)
         self.scale_select.currentIndexChanged.connect(self.refresh)
         self.tuning_select.currentIndexChanged.connect(self.refresh)
         self.label_select.currentIndexChanged.connect(self.refresh)
+        self.highlight_boxes.toggled.connect(lambda checked: self.select_highlight_mode('box', checked))
+        self.previous_box.clicked.connect(lambda: self.move_box(-1))
+        self.next_box.clicked.connect(lambda: self.move_box(1))
+        self.show_chord.toggled.connect(lambda checked: self.select_highlight_mode('chord', checked))
+        for selector in (self.chord_select, self.chord_view_select):
+            selector.currentIndexChanged.connect(self.reset_chord_shapes)
+        self.previous_chord_shape.clicked.connect(lambda: self.move_chord_shape(-1))
+        self.next_chord_shape.clicked.connect(lambda: self.move_chord_shape(1))
+        self.saved_scales.currentRowChanged.connect(self.update_favorite_actions)
+        self.update_favorites()
         self.refresh()
+
+    def update_favorite_actions(self, *_):
+        selected = 0 <= self.saved_scales.currentRow() < len(self.favorites.items)
+        self.load_scale_button.setEnabled(selected)
+        self.remove_scale_button.setEnabled(selected)
+
+    def update_favorites(self, selected=None):
+        self.saved_scales.clear()
+        for favorite in self.favorites.items:
+            scale_name = f'{note_name(favorite["root"])} {favorite["scale"]}'
+            name = ' '.join(favorite['name'].split())
+            text = scale_name if name.casefold() == scale_name.casefold() else f'{name} · {scale_name}'
+            self.saved_scales.addItem(text)
+            self.saved_scales.item(self.saved_scales.count() - 1).setToolTip(f'{scale_name}\n{favorite["tuning"]}')
+        if not self.favorites.items:
+            self.saved_scales.addItem('Your saved scales will appear here.')
+            self.saved_scales.item(0).setFlags(Qt.ItemFlag.NoItemFlags)
+        elif selected is not None:
+            self.saved_scales.setCurrentRow(selected)
+        self.update_favorite_actions()
+
+    def favorite_message(self, message):
+        self.favorite_status.setText(message)
+        self.favorite_status.show()
+
+    def save_scale(self):
+        name, ok = QInputDialog.getText(self, 'Save scale', 'Name this scale:', text=self.scale_title.text())
+        if not ok or not name.strip():
+            return
+        try:
+            self.favorites.add(name, self.root_select.currentIndex(), self.scale_select.currentText(), self.tuning_select.currentText())
+        except (OSError, ValueError) as exc:
+            self.favorite_message('Could not save scale: ' + str(exc))
+            return
+        self.update_favorites(len(self.favorites.items) - 1)
+        self.favorite_message('Scale saved on this computer.')
+
+    def recall_scale(self):
+        index = self.saved_scales.currentRow()
+        if not 0 <= index < len(self.favorites.items):
+            return
+        favorite = self.favorites.items[index]
+        for selector in (self.root_select, self.scale_select, self.tuning_select):
+            selector.blockSignals(True)
+        self.root_select.setCurrentIndex(favorite['root'])
+        self.scale_select.setCurrentText(favorite['scale'])
+        self.tuning_select.setCurrentText(favorite['tuning'])
+        for selector in (self.root_select, self.scale_select, self.tuning_select):
+            selector.blockSignals(False)
+        self.refresh()
+        self.favorite_message('Loaded ' + favorite['name'])
+
+    def remove_scale(self):
+        index = self.saved_scales.currentRow()
+        if not 0 <= index < len(self.favorites.items):
+            return
+        try:
+            self.favorites.remove(index)
+        except (OSError, ValueError) as exc:
+            self.favorite_message('Could not remove scale: ' + str(exc))
+            return
+        self.update_favorites(min(index, len(self.favorites.items) - 1))
+        self.favorite_message('Saved scale removed.')
 
     def refresh(self, *_):
         self.board.root = self.root_select.currentIndex()
@@ -292,7 +495,103 @@ class ScaleExplorer(QWidget):
         self.scale_title.setText(note_name(self.board.root, self.board.flats) + ' ' + self.board.scale)
         self.scale_notes.setText(' &nbsp; · &nbsp; '.join(f'<b style="color:{ACCENT}">{note_name(self.board.root + n, self.board.flats)}</b>' for n in intervals))
         self.formula.setText('DEGREES   ' + '   ·   '.join(degrees))
+        boxes = common_scale_boxes(self.board.root, self.board.scale, self.board.tuning)
+        self.boxes = boxes
+        self.box_index = max(0, min(self.box_index, len(boxes) - 1))
+        self.box_name.setText(f'Box {self.box_index + 1}' if boxes else '')
+        self.box_name.setToolTip(f'Box {self.box_index + 1} of {len(boxes)}' if boxes else '')
+        self.highlight_boxes.setToolTip('Highlight the selected scale box' if boxes else 'No box patterns available for this scale and tuning')
+        self.highlight_boxes.setEnabled(bool(boxes))
+        enabled = bool(boxes) and self.highlight_boxes.isChecked()
+        self.previous_box.setEnabled(enabled)
+        self.next_box.setEnabled(enabled)
+        self.box_name.setEnabled(enabled)
+        self.board.highlighted = boxes[self.box_index].positions if enabled else frozenset()
+        self.board.max_fret = max(15, max((f for _, f in self.board.highlighted), default=15))
+        self.board.setAccessibleName(f'Scale fretboard, open strings through fret {self.board.max_fret}')
+        self.map_label.setText(f'SCALE MAP   /   OPEN STRINGS – FRET {self.board.max_fret}')
         self.board.update()
+
+        self.refresh_chord_choices()
+        self.refresh_chord_overlay()
+
+    def select_highlight_mode(self, mode, checked):
+        if checked:
+            other = self.show_chord if mode == 'box' else self.highlight_boxes
+            other.blockSignals(True)
+            other.setChecked(False)
+            other.blockSignals(False)
+        self.refresh()
+
+    def refresh_chord_choices(self):
+        choices = dict(scale_chord_choices(self.board.root, self.board.scale))
+        previous = self.chord_select.currentData()
+        self.chord_select.blockSignals(True)
+        self.chord_select.clear()
+        self.chord_options = {}
+        for root in sorted(choices, key=lambda root: (root - self.board.root) % 12):
+            for quality in choices[root]:
+                key = f'{root}:{quality}'
+                self.chord_options[key] = (root, quality)
+                degree = chord_degree(self.board.root, self.board.scale, root, quality)
+                self.chord_select.addItem(f'{degree} · {note_name(root)}{CHORD_TYPES[quality][0]}', key)
+                self.chord_select.setItemData(self.chord_select.count() - 1,
+                    f'{degree} · {note_name(root)} · {quality}', Qt.ItemDataRole.ToolTipRole)
+        if previous in self.chord_options:
+            self.chord_select.setCurrentIndex(self.chord_select.findData(previous))
+        if previous != self.chord_select.currentData():
+            self.chord_shape_index = 0
+        self.chord_select.blockSignals(False)
+        self.show_chord.setEnabled(bool(choices))
+
+    def refresh_chord_overlay(self):
+        enabled = self.show_chord.isChecked() and self.chord_select.count() > 0
+        root, quality = self.chord_options.get(self.chord_select.currentData(), (None, ''))
+        suffix, intervals = CHORD_TYPES.get(quality, ('', ()))
+        pitches = frozenset((root + n) % 12 for n in intervals) if root is not None else frozenset()
+        shape_mode = enabled and self.chord_view_select.currentIndex() == 1
+        self.chord_shapes = chord_voicings(root, quality, tuple(self.board.tuning)) if shape_mode else ()
+        self.chord_shape_index %= max(1, len(self.chord_shapes))
+        self.board.chord_root = root
+        self.board.chord_pitches = pitches if enabled else frozenset()
+        self.board.chord_shape = (frozenset((s, f) for s, f in enumerate(self.chord_shapes[self.chord_shape_index]) if f >= 0)
+                                  if self.chord_shapes else frozenset() if shape_mode else None)
+        for selector in (self.chord_select, self.chord_view_select):
+            selector.setEnabled(enabled)
+        self.previous_chord_shape.setEnabled(shape_mode and bool(self.chord_shapes))
+        self.next_chord_shape.setEnabled(shape_mode and bool(self.chord_shapes))
+        self.chord_info.setVisible(enabled)
+        if enabled:
+            notes = ' '.join(note_name(root + n) for n in intervals)
+            shape = ''
+            if shape_mode:
+                if self.chord_shapes:
+                    frets = self.chord_shapes[self.chord_shape_index]
+                    bass = min(p + f for p, f in zip(self.board.tuning, frets) if f >= 0) % 12
+                    shape = f' · Shape {self.chord_shape_index + 1}/{len(self.chord_shapes)}: ' + ' '.join('×' if f < 0 else str(f) for f in frets)
+                    if bass != root:
+                        shape += ' · Bass ' + note_name(bass)
+                else:
+                    shape = ' · No compact shape found in frets 0–15'
+            self.chord_info.setText(f'{note_name(root)}{suffix} · {notes}{shape}')
+        self.map_legend.setText(('Blue = chord shape · Frets: string 6 → 1; × = mute' if shape_mode else
+            'Blue = chord tones · Filled blue = chord root') if enabled else
+            'Filled green = root   ·   Pale green = scale tone   ·   O = open string   ·   Hover a note for its position')
+        self.board.update()
+
+    def reset_chord_shapes(self, *_):
+        self.chord_shape_index = 0
+        self.refresh()
+
+    def move_chord_shape(self, delta):
+        if self.chord_shapes:
+            self.chord_shape_index = (self.chord_shape_index + delta) % len(self.chord_shapes)
+            self.refresh()
+
+    def move_box(self, delta):
+        if self.boxes and self.highlight_boxes.isChecked():
+            self.box_index = (self.box_index + delta) % len(self.boxes)
+            self.refresh()
 
 
 class MainWindow(QMainWindow):
@@ -404,7 +703,7 @@ class MainWindow(QMainWindow):
         self.update_library()
         self.refresh()
         self.chord_page = self.takeCentralWidget()
-        self.scales = ScaleExplorer()
+        self.scales = ScaleExplorer(self.storage_path.with_name('scales.json'))
         self.intervals = IntervalExplorer()
         self.exercises = ExercisesPage(self.storage_path.with_name('exercise_progress.json'))
         self.songs = SongsPage(self.storage_path.with_name('songs.json'))
@@ -416,6 +715,14 @@ class MainWindow(QMainWindow):
             scroll.setWidget(page)
             self.tabs.addTab(scroll, name)
         self.tabs.addTab(self.songs, 'Songs')
+        self.progressions = ProgressionsPage(Fretboard)
+        progressions_scroll = QScrollArea()
+        progressions_scroll.setWidgetResizable(True)
+        progressions_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        progressions_scroll.setWidget(self.progressions)
+        self.tabs.addTab(progressions_scroll, 'Chord progressions')
+        self.progressions.load_requested.connect(self.load_progression_chord)
+        self.progressions.hear_requested.connect(lambda frets: self.play_notes(sounding_notes(frets, STANDARD)))
         self.tabs.currentChanged.connect(lambda index: self.songs.activate() if index == 4 else None)
         shell = QWidget()
         shell_layout = QVBoxLayout(shell)
@@ -509,12 +816,22 @@ class MainWindow(QMainWindow):
         self.show_status('Loaded a library shape in standard tuning.')
 
     def play(self):
-        notes = sounding_notes(self.board.frets, self.board.tuning)
+        self.play_notes(sounding_notes(self.board.frets, self.board.tuning))
+
+    def load_progression_chord(self, frets):
+        self.tuning.setCurrentIndex(0)
+        self.board.frets = list(frets)
+        self.refresh()
+        self.tabs.setCurrentIndex(0)
+        self.show_status('Loaded from chord progressions.')
+
+    def play_notes(self, notes):
         if not notes or self.playing:
             return
         self.playing = True
         self.play_button.setEnabled(False)
         self.play_button.setText('Playing…')
+        self.progressions.set_playing(True)
         def worker():
             error = ''
             try:
@@ -527,6 +844,7 @@ class MainWindow(QMainWindow):
 
     def finish_playback(self, error):
         self.playing = False
+        self.progressions.set_playing(False)
         self.play_button.setText('Hear chord')
         self.refresh()
         if error:
@@ -635,13 +953,20 @@ def main():
     app.setWindowIcon(QIcon(str(asset_root / 'assets' / 'fretwork.ico')))
     app.setStyle('Fusion')
     app.setStyleSheet(STYLE)
-    window = MainWindow()
+    # Executable checks must not open or lock the user's real browser profile.
+    checking = any(flag in sys.argv for flag in ('--smoke-test', '--audio-smoke-test', '--song-viewer-smoke-test'))
+    check_storage = tempfile.TemporaryDirectory(prefix='fretwork-check-', ignore_cleanup_errors=True) if checking else None
+    window = MainWindow(Path(check_storage.name) / 'shapes.json' if check_storage else None)
     window.show()
     if '--songs' in sys.argv:
         window.tabs.setCurrentIndex(4)
     if '--exercises' in sys.argv:
         window.tabs.setCurrentIndex(3)
         window.exercises.library.setCurrentText('Standard exercises')
+    if '--scales' in sys.argv:
+        window.tabs.setCurrentIndex(1)
+    if '--progressions' in sys.argv:
+        window.tabs.setCurrentIndex(5)
     if '--smoke-test' in sys.argv:
         def smoke_test():
             try:
@@ -659,6 +984,27 @@ def main():
                 window.scales.scale_select.setCurrentText('Minor pentatonic')
                 assert window.scales.scale_title.text() == 'A Minor pentatonic'
                 assert len(scale_positions(9, 'Minor pentatonic')) == 42
+                window.scales.highlight_boxes.setChecked(True)
+                assert len(window.scales.board.highlighted) == 12
+                window.scales.next_box.click()
+                assert window.scales.box_name.text() == 'Box 2'
+                window.scales.favorites.add('Smoke scale', 9, 'Minor pentatonic', list(TUNINGS)[1])
+                window.scales.update_favorites(0)
+                window.scales.root_select.setCurrentIndex(0)
+                window.scales.recall_scale()
+                assert window.scales.board.root == 9 and window.scales.board.tuning[0] == 38
+                window.scales.scale_select.setCurrentText('Diminished (whole–half)')
+                assert len(window.scales.boxes) == 8 and len(window.scales.board.highlighted) == 24
+                window.scales.show_chord.setChecked(True)
+                window.scales.chord_select.setCurrentIndex(window.scales.chord_select.findData('2:Major'))
+                window.scales.chord_view_select.setCurrentIndex(1)
+                assert window.scales.chord_shapes and window.scales.board.chord_shape
+                assert window.scales.board.chord_pitches == {2, 6, 9}
+                window.tabs.setCurrentIndex(5)
+                window.progressions.root_select.setCurrentIndex(9)
+                window.progressions.mode_select.setCurrentText('Minor')
+                window.progressions.progression_select.setCurrentIndex(2)
+                assert [chord.name for chord in window.progressions.chords] == ['Am', 'Dm', 'E']
                 window.metronome.tempo.setValue(140)
                 assert window.metronome.tempo.value() == 140
                 assert window.metronome.isVisible()

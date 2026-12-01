@@ -43,20 +43,23 @@ SCALES = {
     'Melodic minor (ascending)': ((0, 2, 3, 5, 7, 9, 11), ('1', '2', '♭3', '4', '5', '6', '7')),
     'Dorian': ((0, 2, 3, 5, 7, 9, 10), ('1', '2', '♭3', '4', '5', '6', '♭7')),
     'Phrygian': ((0, 1, 3, 5, 7, 8, 10), ('1', '♭2', '♭3', '4', '5', '♭6', '♭7')),
+    'Phrygian dominant': ((0, 1, 4, 5, 7, 8, 10), ('1', '♭2', '3', '4', '5', '♭6', '♭7')),
     'Lydian': ((0, 2, 4, 6, 7, 9, 11), ('1', '2', '3', '♯4', '5', '6', '7')),
     'Mixolydian': ((0, 2, 4, 5, 7, 9, 10), ('1', '2', '3', '4', '5', '6', '♭7')),
     'Locrian': ((0, 1, 3, 5, 6, 8, 10), ('1', '♭2', '♭3', '4', '♭5', '♭6', '♭7')),
     'Whole tone': ((0, 2, 4, 6, 8, 10), ('1', '2', '3', '♯4', '♯5', '♭7')),
+    'Diminished (whole–half)': ((0, 2, 3, 5, 6, 8, 9, 11), ('1', '2', '♭3', '4', '♭5', '♭6', '6', '7')),
+    'Diminished (half–whole)': ((0, 1, 3, 4, 6, 7, 9, 10), ('1', '♭2', '♭3', '3', '♭5', '5', '6', '♭7')),
     'Chromatic': (tuple(range(12)), ('1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7')),
 }
 
 
-def scale_positions(root, scale, tuning=STANDARD):
-    """All sounding scale positions on strings 0–5 at frets 0–15."""
+def scale_positions(root, scale, tuning=STANDARD, max_fret=15):
+    """All sounding scale positions on strings 0–5 through max_fret."""
     intervals, degrees = SCALES[scale]
     degree_map = dict(zip(intervals, degrees))
     return [(string, fret, pitch + fret, degree_map[(pitch + fret - root) % 12])
-            for string, pitch in enumerate(tuning) for fret in range(16)
+            for string, pitch in enumerate(tuning) for fret in range(max_fret + 1)
             if (pitch + fret - root) % 12 in degree_map]
 
 PRESETS = {

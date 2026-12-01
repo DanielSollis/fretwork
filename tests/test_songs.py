@@ -2,6 +2,8 @@ import json
 import os
 import tempfile
 import unittest
+import subprocess
+import sys
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,6 +15,15 @@ from guitar_practice.songs import SongLibrary, SongsPage, normalize_song_url, pa
 
 
 class SongLibraryTests(unittest.TestCase):
+    def test_browser_session_cookie_survives_application_restart(self):
+        with tempfile.TemporaryDirectory() as folder:
+            probe = Path(__file__).with_name('song_profile_probe.py')
+            for mode in ('write', 'read'):
+                result = subprocess.run([sys.executable, str(probe), folder, mode],
+                                        env={**os.environ, 'QT_QPA_PLATFORM': 'offscreen'},
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_track_suffix_url_is_preserved_when_saved_and_reopened(self):
         url = 'https://www.songsterr.com/a/wsa/black-sabbath-paranoid-solo-tab-s296t1'
         self.assertEqual(normalize_song_url(url), (296, url))
@@ -112,12 +123,25 @@ class SongsUITests(unittest.TestCase):
             library.add('https://www.songsterr.com/a/wsa/paranoid-tab-s296t1', 'Paranoid', 'Black Sabbath')
             library.add('https://www.songsterr.com/a/wsa/iron-man-tab-s297', 'Iron Man', 'Black Sabbath')
             page = SongsPage(path, FakeViewer)
-            self.assertEqual([page.song_list.item(row).text().strip() for row in range(page.song_list.count())],
-                             ['Black Sabbath', 'Iron Man', 'Paranoid', 'Opeth', 'Grand Conjuration'])
-            self.assertEqual(page.selected_song_index(), 0)
-            page.song_list.setCurrentRow(2)
+            bands = [page.song_list.topLevelItem(i) for i in range(page.song_list.topLevelItemCount())]
+            self.assertEqual([band.text(0) for band in bands], ['Black Sabbath', 'Opeth'])
+            self.assertEqual([bands[0].child(i).text(0) for i in range(bands[0].childCount())], ['Iron Man', 'Paranoid'])
+            self.assertTrue(all(not band.isExpanded() for band in bands))
+            self.assertEqual(page.selected_song_index(), -1)
+            page.toggle_band(bands[0], 0)
+            self.assertTrue(bands[0].isExpanded())
+            page.song_list.setCurrentItem(bands[0].child(1))
             page.activate()
             self.assertTrue(page.viewer.url().toString().endswith('s296t1'))
+            page.refresh_list(page.selected_song_index())
+            self.assertTrue(page.song_list.topLevelItem(0).isExpanded())
+            self.assertFalse(page.song_list.topLevelItem(1).isExpanded())
+            page.toggle_band(page.song_list.topLevelItem(0), 0)
+            page.refresh_list(page.selected_song_index())
+            self.assertFalse(page.song_list.topLevelItem(0).isExpanded())
+            self.assertTrue(page.viewer.url().toString().endswith('s296t1'))
+            page.toggle_band(page.song_list.topLevelItem(0), 0)
+            page.song_list.setCurrentItem(page.song_list.topLevelItem(0).child(1))
             page.remove_song()
             self.assertEqual([song['id'] for song in SongLibrary(path).songs], [49528, 297])
             page.shutdown()
@@ -129,6 +153,7 @@ class SongsUITests(unittest.TestCase):
             page.url_input.setText(EXAMPLE_URL)
             page.add_button.click()
             self.assertEqual(len(page.library.songs), 1)
+            self.assertTrue(page.song_list.topLevelItem(0).isExpanded())
             self.assertIsNone(page.viewer)  # No background network loads before activation.
             page.activate()
             self.assertEqual(page.viewer.current_url.toString(), EXAMPLE_URL)

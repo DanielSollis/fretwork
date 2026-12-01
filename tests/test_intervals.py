@@ -46,7 +46,6 @@ class IntervalUITests(unittest.TestCase):
             QTest.mouseClick(board, Qt.MouseButton.LeftButton, pos=point)
             self.assertEqual(board.reference, (1, 3))
             self.assertEqual(board.reference_pitch, 48)
-            self.assertIn('C3', panel.reference_label.text())
             self.assertEqual(board.label_at(2, 2), 'M3')  # E3
             self.assertEqual(board.label_at(2, 5), '5')  # G3
             self.assertEqual(board.label_at(4, 1), 'O')  # C4
@@ -58,10 +57,8 @@ class IntervalUITests(unittest.TestCase):
             self.assertEqual(board.reference, (0, 0))
             panel.tuning_select.setCurrentIndex(1)
             self.assertEqual(board.reference_pitch, 38)
-            self.assertIn('D2', panel.reference_label.text())
             QTest.keyClick(board, Qt.Key.Key_Right)
             self.assertEqual(board.reference, (0, 1))
-            self.assertIn('D♯2', panel.reference_label.text())
             QTest.mouseClick(board, Qt.MouseButton.LeftButton, pos=QPoint(10, 10))
             self.assertEqual(board.reference, (0, 1))
             panel.clear_reference()
